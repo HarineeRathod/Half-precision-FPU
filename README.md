@@ -10,7 +10,7 @@ A synthesizable Verilog FPU for 16-bit half-precision numbers that performs **ad
 - registered output with a valid handshake and an asynchronous active-low reset
 - plain Verilog-2001: works with Quartus, Vivado, ModelSim/Questa, Xcelium and Icarus
 
-Started as my B.Tech 6th-semester project (Nirma University, 2023). I wrote all the Verilog, and my project partner handled the documentation. I revised it in 2026 with AI assistance: the original modules were replaced, their bugs were fixed, and a reference model and self-checking testbench were added. The 2023 code is in the [commit history](https://github.com/HarineeRathod/Half-precision-FPU/tree/bbfc77d/FPU_).
+Started as my B.Tech 6th-semester project (Nirma University, 2023). I wrote the adder/subtractor and the top-level module and adapted the multiplier from a tutorial (see [Credits](#credits)); my project partner handled the documentation. I revised it in 2026 with AI assistance: the original modules were replaced, their bugs were fixed, and a reference model and self-checking testbench were added. The 2023 code is in the [commit history](https://github.com/HarineeRathod/Half-precision-FPU/tree/bbfc77d/FPU_).
 
 ## Interface
 
@@ -107,6 +107,15 @@ Regenerate the vectors (optional): `python3 model/gen_vectors.py [random_per_op]
 | 14 | both | truncation instead of rounding, no guard/round/sticky | results off by up to 1 ULP |
 | 15 | both | signaling NaN passed through unchanged, no invalid flag | not IEEE compliant |
 | 16 | both | variables not assigned on every path of `always @(*)` | latches inferred in synthesis |
+
+## Credits
+
+The 2023 version used code from Chris Larsen's video series [Building an FPU in Verilog](https://www.youtube.com/watch?v=rYkVdJnVJFQ&list=PLlO9sSrh8HrwcDHAtwec1ycV-m50nfUVs), © Chris Larsen, 2019:
+
+- `mul.v` was adapted from [`hp_mul.v`](https://github.com/crlarsen/hp_mul). I renamed the modules, narrowed the exponent signals to 5 bits and commented out the overflow and underflow branches, which caused problem 12 above.
+- The normalization loop in `sub_add.v` came from `hp_class.v` in the same repository.
+
+These files are only in the commit history. The modules now in `rtl/` replaced them in 2026.
 
 ## Possible extensions
 
