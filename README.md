@@ -110,10 +110,10 @@ Regenerate the vectors (optional): `python3 model/gen_vectors.py [random_per_op]
 
 ## Credits
 
-The 2023 version used code from Chris Larsen's video series [Building an FPU in Verilog](https://www.youtube.com/watch?v=rYkVdJnVJFQ&list=PLlO9sSrh8HrwcDHAtwec1ycV-m50nfUVs), © Chris Larsen, 2019:
+The 2023 version used code shown in Chris Larsen's video series [Building an FPU in Verilog](https://www.youtube.com/watch?v=rYkVdJnVJFQ&list=PLlO9sSrh8HrwcDHAtwec1ycV-m50nfUVs), © Chris Larsen, 2019:
 
-- `mul.v` was adapted from [`hp_mul.v`](https://github.com/crlarsen/hp_mul). I renamed the modules, narrowed the exponent signals to 5 bits and commented out the overflow and underflow branches, which caused problem 12 above.
-- The normalization loop in `sub_add.v` came from `hp_class.v` in the same repository.
+- `mul.v` was adapted from the multiplier in the videos, which he also publishes as [`hp_mul.v`](https://github.com/crlarsen/hp_mul). I renamed the modules, narrowed the exponent signals to 5 bits and commented out the overflow and underflow branches, which caused problem 12 above.
+- The normalization loop in `sub_add.v` came from the classifier in the same series (`hp_class.v`).
 
 These files are only in the commit history. The modules now in `rtl/` replaced them in 2026.
 
