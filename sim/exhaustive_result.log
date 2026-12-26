@@ -1,0 +1,1 @@
+ops [0, 1, 2] a-range 65536 pairs/op 4294967296 mismatches {0: 0, 1: 0, 2: 0} time 2163s

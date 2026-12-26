@@ -1,0 +1,10 @@
+# Quartus II settings for the half-precision FPU.
+# Device family is not set: choose your board's device in
+# Assignments > Device before compiling.
+
+set_global_assignment -name TOP_LEVEL_ENTITY fpu
+set_global_assignment -name VERILOG_FILE rtl/fp16_classify.v
+set_global_assignment -name VERILOG_FILE rtl/fp16_round_pack.v
+set_global_assignment -name VERILOG_FILE rtl/fp16_addsub.v
+set_global_assignment -name VERILOG_FILE rtl/fp16_mul.v
+set_global_assignment -name VERILOG_FILE rtl/fpu.v
