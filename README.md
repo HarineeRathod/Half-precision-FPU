@@ -10,7 +10,7 @@ A synthesizable Verilog FPU for 16-bit half-precision numbers that performs **ad
 - registered output with a valid handshake and an asynchronous active-low reset
 - plain Verilog-2001: works with Quartus, Vivado, ModelSim/Questa, Xcelium and Icarus
 
-Started as a two-person B.Tech 6th-semester project (Nirma University, 2023). I revised it in 2026 with AI assistance: the original modules were replaced, their bugs were fixed, and a reference model and self-checking testbench were added. The 2023 code is in the [commit history](https://github.com/HarineeRathod/Half-precision-FPU/tree/bbfc77d/FPU_).
+Started as my B.Tech 6th-semester project (Nirma University, 2023). I wrote all the Verilog, and my project partner handled the documentation. I revised it in 2026 with AI assistance: the original modules were replaced, their bugs were fixed, and a reference model and self-checking testbench were added. The 2023 code is in the [commit history](https://github.com/HarineeRathod/Half-precision-FPU/tree/bbfc77d/FPU_).
 
 ## Interface
 
