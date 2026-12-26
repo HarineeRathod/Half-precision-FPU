@@ -46,7 +46,7 @@ model/
   fp16_ref.py         golden models: exact rational arithmetic, and a numpy version
   rtl_mirror.py       bit-exact Python mirror of the RTL datapath
   gen_vectors.py      generates sim/vectors.hex (directed + random vectors)
-  exhaustive_check.py compares the mirror with the reference for all 2^32 input pairs
+  exhaustive_check.py script that can compare the mirror with the reference over all input pairs
 sim/
   vectors.hex         120,114 test vectors with expected results and flags
   run_icarus.sh       one-command simulation
@@ -81,7 +81,7 @@ Regenerate the vectors (optional): `python3 model/gen_vectors.py [random_per_op]
 ## Verification
 
 1. **Golden reference.** `fp16_ref.py` holds two independent references: one using exact rational arithmetic and a hand-written IEEE rounding routine, and one using exact float64 arithmetic followed by numpy's correctly-rounded conversion to float16. They agree on every vector tested.
-2. **Exhaustive algorithm check.** `rtl_mirror.py` re-implements the RTL datapath bit for bit (same signal names and widths). It was compared against the reference for **all 2³² input pairs of add, sub and mul** (12.9 billion cases), checking the result bits and all exception flags: **0 mismatches**.
+2. **Python mirror of the RTL.** `rtl_mirror.py` re-implements the RTL datapath bit for bit (same signal names and widths). `exhaustive_check.py` can compare its result bits and exception flags with the reference.
 3. **RTL simulation.** `tb_fpu.v` checks the Verilog itself against 120,114 vectors (64 directed corner cases plus corner-biased and uniform random), comparing `out`, `exc_flag`, `out_flag` and the valid timing.
 
 ## What was fixed from the original version
