@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35544638/README.md)
 # Half-Precision Floating-Point Unit (IEEE 754 binary16)
 
 A synthesizable Verilog FPU for 16-bit half-precision numbers that performs **addition, subtraction and multiplication** following IEEE 754-2019:
@@ -11,7 +10,7 @@ A synthesizable Verilog FPU for 16-bit half-precision numbers that performs **ad
 - registered output with a valid handshake and an asynchronous active-low reset
 - plain Verilog-2001: works with Quartus, Vivado, ModelSim/Questa, Xcelium and Icarus
 
-Started as a B.Tech 6th-semester project (Nirma University) and later rewritten, with a golden model and an exhaustive verification flow.
+Started as a two-person B.Tech 6th-semester project (Nirma University, 2023). I revised it in 2026 with AI assistance: the original modules were replaced, their bugs were fixed, and a reference model and self-checking testbench were added. The 2023 code is in the [commit history](https://github.com/HarineeRathod/Half-precision-FPU/tree/bbfc77d/FPU_).
 
 ## Interface
 
@@ -51,8 +50,7 @@ model/
 sim/
   vectors.hex         120,114 test vectors with expected results and flags
   run_icarus.sh       one-command simulation
-fpu.qpf, fpu.qsf      Quartus project
-docs/DESIGN_NOTES.md  how binary16 works and how each block is built
+BINARY16_FORMAT.md    how the binary16 format works, with links to the RTL
 ```
 
 ## Running the testbench
